@@ -19,6 +19,22 @@ sudo apt update
 sudo apt install jenkins -y  # It will install jenkins
 echo "jenkins ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
+# Start Jenkins service and enable it to run on boot
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+
+# Wait for Jenkins to fully initialize (usually takes 30-60 seconds)
+echo "Waiting for Jenkins to initialize..."
+sleep 30
+
+# Configure Jenkins to listen on all interfaces
+sudo mkdir -p /var/lib/jenkins
+sudo sed -i 's/^JENKINS_ARGS=.*/JENKINS_ARGS="--httpPort=8080 --httpListenAddress=0.0.0.0"/' /etc/default/jenkins 2>/dev/null || true
+
+# Restart Jenkins to apply configuration
+sudo systemctl restart jenkins
+sleep 10
+
 #####################################################################################################
 # Terraform Installation
 #####################################################################################################
@@ -63,8 +79,8 @@ sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plug
 # Other installation
 ##########################################################################################
 
-usermod -aG docker jenkins
-apt install unzip -y
+sudo usermod -aG docker jenkins
+sudo apt install unzip -y
 
 ###########################################################################################
 # To install AWS CLI V2
@@ -94,8 +110,8 @@ mv ./kubectl ~/.local/bin/kubectl
 ###########################################################################################
 # To install maven
 ###########################################################################################
-apt update -y
-apt install maven -y
+sudo apt update -y
+sudo apt install maven -y
 
 sudo chmod 666 /var/run/docker.sock
 
