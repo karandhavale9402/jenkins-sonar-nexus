@@ -6,7 +6,7 @@
 ################################################################################################
 
 sudo apt update -y  # It will update repo 
-sudo apt install fontconfig openjdk-21-jre # It will install Openjdk
+sudo apt install -y fontconfig openjdk-21-jre # It will install Openjdk
 
 sudo java -version  # It will check java version
 
@@ -15,9 +15,15 @@ sudo wget -O /etc/apt/keyrings/jenkins-keyring.asc \
 echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
   https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
   /etc/apt/sources.list.d/jenkins.list > /dev/null
-sudo apt update
+sudo apt update -y
 sudo apt install jenkins -y  # It will install jenkins
 echo "jenkins ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+
+sudo apt update -y
+sudo apt install -y fontconfig openjdk-21-jre
+java -version
+sudo systemctl restart jenkins
+sudo systemctl status jenkins
 
 # Start Jenkins service and enable it to run on boot
 sudo systemctl start jenkins
